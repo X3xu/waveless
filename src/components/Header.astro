@@ -1,164 +1,159 @@
 ---
-import Layout from "../layouts/Layout.astro";
+// No imports needed — standalone component
 ---
 
-<h1><span class="text-yellow-400 font-bold">Jesús Jiménez Dillana </span></h1>
-<h2>
-  Desarrollador Software<h2></h2>
+<h1><span class="text-yellow-400 font-bold">Jesús Jiménez Dillana</span></h1>
+<h2>Desarrollador Software</h2>
 
-  <header id="header-nav">
-    <nav class="nav">
-      <ul>
-        <li><a href="#contact">Sobre mí</a></li>
-        <li><a href="#experiencie">Experiencia</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Proyectos</a></li>
-        <li><a href="#education">Educación</a></li>
-      </ul>
-    </nav>
-  </header>
+<header id="header-nav">
+  <nav class="nav" aria-label="Navegación principal">
+    <ul>
+      <li><a href="#contact">Sobre mí</a></li>
+      <li><a href="#experiencie">Experiencia</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Proyectos</a></li>
+      <li><a href="#education">Educación</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <style lang="scss">
+<style lang="scss">
+  nav {
+    margin: 40px;
+    text-wrap: nowrap;
+    width: 100%;
 
-    nav {
-      margin: 40px;
-      text-wrap: nowrap;
-      width: 100%;
+    &.fixed {
+      position: fixed;
+      top: 0;
+      padding: 10px 0;
+      width: 1000px;
+      z-index: 2;
+    }
 
-      &.fixed {
-        position: fixed;
-        top: 0;
-        padding: 10px 0; // Reduce el padding para una transición suave
-        width: 1000px;
-        z-index: 2;
-      }
+    ul {
+      display: flex;
+      justify-content: space-between;
+      background-color: white;
+      border-radius: 20px;
+      padding: 0;
 
-      
+      li {
+        padding: 16px 32px;
+        list-style: none;
+        text-align: center;
 
-      ul {
-        display: flex;
-        justify-content: space-between;
-        background-color: white;
-        border-radius: 20px;
-        padding: 0;
-
-        li {
-          padding: 16px 32px;
-          list-style: none;
-          text-align: center;
-          
-          &:first-child {
-            margin-left: 0;
-          }
-
-          @media (max-width: 415px) {
-            flex: 1 1 33.33%; // Tres elementos por fila
-          }
-
-          @media (min-width: 640px) {
-            flex: 1 1 auto; // Todos los elementos en una fila
-          }
-        }
-        
-        li:hover {
-          transition: all 0.75s ease-out;
-          text-decoration: underline;
-          text-decoration-color: rgb(53 92 125);
+        &:first-child {
+          margin-left: 0;
         }
 
-        li a {
-          cursor: pointer;
-          font-size: 2rem;
-          color: rgb(53 92 125);
-          text-decoration: none;
+        @media (max-width: 415px) {
+          flex: 1 1 33.33%;
+        }
+
+        @media (min-width: 640px) {
+          flex: 1 1 auto;
         }
       }
 
-      a {
+      li:hover {
+        transition: all 0.75s ease-out;
+        text-decoration: underline;
+        text-decoration-color: rgb(53 92 125);
+      }
+
+      li a {
+        cursor: pointer;
+        font-size: 2rem;
         color: rgb(53 92 125);
         text-decoration: none;
       }
     }
 
+    a {
+      color: rgb(53 92 125);
+      text-decoration: none;
+    }
+  }
+
+  h1 {
+    font-size: 4rem;
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 50px;
+  }
+
+  h2 {
+    font-size: 3rem;
+    text-align: center;
+  }
+
+  @media (max-width: 415px) {
+    nav {
+      ul {
+        flex-wrap: wrap;
+        justify-content: space-around;
+      }
+    }
+  }
+
+  @media (max-width: 1100px) {
     h1 {
-      font-size: 4rem;
-      text-align: center;
-      margin-top: 100px;
-      margin-bottom: 50px;
+      font-size: 2rem;
     }
 
     h2 {
-      font-size: 3rem;
-      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 30px;
     }
 
-    @media (max-width: 415px) {
-      nav {
-        ul {
-          flex-wrap: wrap;
-          justify-content: space-around;
+    nav {
+      width: 100%;
+      margin: 0 auto;
+
+      ul {
+        align-items: center;
+        border-radius: 0;
+        flex-direction: row;
+
+        li {
+          padding: 16px 8px;
+          a {
+            font-size: 1rem;
+          }
         }
       }
-    }
 
-    @media (max-width: 1100px) {
-      h1 {
-        font-size: 2rem;
-      }
-
-      h2 {
-        font-size: 1.5rem;
-        margin-bottom: 30px;
-      }
-
-      nav {
+      &.fixed {
         width: 100%;
-        margin: 0 auto;
+        padding: 0;
+        position: fixed;
+        z-index: 2;
 
-        ul {
-          align-items: center;
-          border-radius: 0;
-          flex-direction: row;
-
-          li {
-            padding: 16px 8px;
-            a {
-              font-size: 1rem;
-            }
-          }
-        }
-
-        &.fixed {
-          width: 100%;
-          padding: 0;
-          position: fixed;
-          z-index: 2;
-
-          li {
-            padding: 16px 8px;
-            a {
-              font-size: 1rem;
-            }
+        li {
+          padding: 16px 8px;
+          a {
+            font-size: 1rem;
           }
         }
       }
     }
+  }
 
-    .text-gradient {
-      color: rgb(250 204 21);
-      font-weight: 700;
+  .text-gradient {
+    color: rgb(250 204 21);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  document.addEventListener("scroll", function () {
+    const navbar = document.querySelector<HTMLElement>(".nav");
+    if (!navbar) return;
+    if (window.scrollY > 300) {
+      navbar.classList.add("fixed");
+    } else {
+      navbar.classList.remove("fixed");
     }
-  </style>
-
-  <script>
-    document.addEventListener("scroll", function () {
-      var navbar: any;
-      navbar = document.querySelector(".nav");
-      if (window.scrollY > 300) {
-        navbar.classList.add("fixed");
-      } else {
-        navbar.classList.remove("fixed");
-      }
-    });
-  </script>
-</h2>
+  });
+</script>

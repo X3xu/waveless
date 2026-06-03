@@ -80,51 +80,20 @@ const TAGS = {
     icon: Webpack,
   },
 };
-const SkillsAdvance = [
-  {
-    tags: [TAGS.JavaScript],
-  },
-  {
-    tags: [TAGS.Sass],
-  },
-  {
-    tags: [TAGS.HTML],
-  },
-  {
-    tags: [TAGS.Java],
-  },
-];
 
-const SkillsIntermedium = [
+// Estructura unificada: una categoría por nivel con sus skills directamente
+const SKILL_CATEGORIES = [
   {
-    tags: [TAGS.TAILWIND],
+    level: "Avanzado",
+    skills: [TAGS.JavaScript, TAGS.Sass, TAGS.HTML, TAGS.Java],
   },
   {
-    tags: [TAGS.Github],
+    level: "Intermedio",
+    skills: [TAGS.TAILWIND, TAGS.Github, TAGS.PHP, TAGS.Docker, TAGS.icoAstro],
   },
   {
-    tags: [TAGS.PHP],
-  },
-  {
-    tags: [TAGS.Docker],
-  },
-  {
-    tags: [TAGS.icoAstro],
-  },
-];
-
-const SkillsBasic = [
-  {
-    tags: [TAGS.Angular],
-  },
-  {
-    tags: [TAGS.React],
-  },
-  {
-    tags: [TAGS.Vue],
-  },
-  {
-    tags: [TAGS.Webpack],
+    level: "Básico",
+    skills: [TAGS.Angular, TAGS.React, TAGS.Vue, TAGS.Webpack],
   },
 ];
 ---
@@ -142,6 +111,7 @@ const SkillsBasic = [
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
+        aria-hidden="true"
         class="icon icon-tabler icons-tabler-outline icon-tabler-code white"
         ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path
           d="M7 8l-4 4l4 4"></path><path d="M17 8l4 4l-4 4"></path><path
@@ -150,85 +120,30 @@ const SkillsBasic = [
       <h3>Skills</h3>
     </div>
   </div>
+
   <div class="flex items-center gap-y-10 justify-center flex-col">
-    <div class="flex flex-row skillsResponsive">
-      {
-        SkillsAdvance.map(({ tags }) => (
-          <article class="flex flex-row space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-            <div class="w-full md:w-1/2 md:max-w-lg">
-              <div class="flex flex-wrap mt-2">
-                <ul class="flex flex-row mb-2 gap-x-2">
-                  {tags.map((tag) => (
+    {
+      SKILL_CATEGORIES.map(({ level, skills }) => (
+        <div class="flex flex-row skillsResponsive" aria-label={`Habilidades nivel ${level}`}>
+          {skills.map((tag) => (
+            <article class="flex flex-row space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
+              <div class="w-full md:w-1/2 md:max-w-lg">
+                <div class="flex flex-wrap mt-2">
+                  <ul class="flex flex-row mb-2 gap-x-2">
                     <li class="mr-4">
-                      <span
-                        class={
-                          "flex gap-x-2 rounded-full text-2xl ${tag.class} py-1 px-2 items-center flex "
-                        }
-                      >
+                      <span class={`flex gap-x-2 rounded-full text-2xl ${tag.class} py-1 px-2 items-center`}>
                         <tag.icon class="size-12" />
                         {tag.name}
                       </span>
                     </li>
-                  ))}
-                </ul>
+                  </ul>
+                </div>
               </div>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-    <div class="flex flex-row skillsResponsive">
-      {
-        SkillsIntermedium.map(({ tags }) => (
-          <article class="flex flex-row space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-            <div class="w-full md:w-1/2 md:max-w-lg">
-              <div class="flex flex-wrap mt-2">
-                <ul class="flex flex-row mb-2 gap-x-2">
-                  {tags.map((tag) => (
-                    <li class="mr-4">
-                      <span
-                        class={
-                          "flex gap-x-2 rounded-full text-2xl ${tag.class} py-1 px-2 items-center flex "
-                        }
-                      >
-                        <tag.icon class="size-12" />
-                        {tag.name}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-    <div class="flex flex-row skillsResponsive">
-      {
-        SkillsBasic.map(({ tags }) => (
-          <article class="flex flex-row space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-            <div class="w-full md:w-1/2 md:max-w-lg">
-              <div class="flex flex-wrap mt-2">
-                <ul class="flex flex-row mb-2 gap-x-2">
-                  {tags.map((tag) => (
-                    <li class="mr-4">
-                      <span
-                        class={
-                          "flex gap-x-2 rounded-full text-2xl ${tag.class} py-1 px-2 items-center flex "
-                        }
-                      >
-                        <tag.icon class="size-12" />
-                        {tag.name}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </article>
-        ))
-      }
-    </div>
+            </article>
+          ))}
+        </div>
+      ))
+    }
   </div>
 </section>
 
@@ -242,8 +157,6 @@ const SkillsBasic = [
       flex-direction: column;
     }
   }
-
-
 
   .titleSkill {
     position: relative;
@@ -276,12 +189,11 @@ const SkillsBasic = [
 
   li span {
     transition: all 0.3s ease-in-out;
-    border-radius: 8px; 
-    }
-
-  li span:hover {
-    box-shadow: 0px 0px 12px rgba(255, 255, 255, 0.7); 
-    transform: scale(1.05);
+    border-radius: 8px;
   }
 
+  li span:hover {
+    box-shadow: 0px 0px 12px rgba(255, 255, 255, 0.7);
+    transform: scale(1.05);
+  }
 </style>

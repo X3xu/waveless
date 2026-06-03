@@ -1,7 +1,7 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro";
 
-const EXPERIENCIE = [
+const EXPERIENCES = [
   {
     date: "Actualidad",
     title: "Front-End Developer",
@@ -48,9 +48,9 @@ const EXPERIENCIE = [
 
   <ol id="experiencie" class="relative mt-16">
     {
-      EXPERIENCIE.map((experiencie) => (
-        <li class="">
-          <ExperienceItem {...experiencie} />
+      EXPERIENCES.map((experience) => (
+        <li>
+          <ExperienceItem {...experience} />
         </li>
       ))
     }
